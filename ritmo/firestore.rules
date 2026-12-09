@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Cada professor lê e escreve apenas os próprios dados (usuarios/{uid}/...).
+// Qualquer outro caminho é negado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/{documento=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

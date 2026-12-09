@@ -1,0 +1,32 @@
+name: Publicar no Firebase Hosting
+
+# Publica automaticamente a cada push na branch main.
+# Requer o segredo FIREBASE_SERVICE_ACCOUNT e a variável FIREBASE_PROJECT_ID
+# (veja PASSO_A_PASSO_FIREBASE_E_PUBLICACAO.md, parte 5).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build_e_deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ritmo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build web --release --dart-define=USE_FIREBASE=true
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live
+          entryPoint: ritmo
