@@ -104,9 +104,12 @@ Cada professor grava seus dados em `usuarios/{uid}/...`. As regras em `ritmo/fir
 ## Autores
 
 Lana Gomes
+
 Pedro Gabriel Ferraz
+
 Davi Cabral
+
 Beatriz Farias
  
-Beatriz Farias
+
  
